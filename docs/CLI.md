@@ -800,6 +800,32 @@ Direct `cdpConnect` sessions use the same best-effort Chrome-family cookie boots
 `--google-auth-intent user-owned` requires extension `/ops` and fails closed for direct CDP and `--extension-legacy`.
 Use `--disable-system-cookie-bootstrap` when a managed or direct `cdpConnect` run should not copy readable system Chrome-family cookies. Use `--allow-google-cookie-bootstrap` only when a diagnostic run explicitly accepts importing Google-sensitive cookies. Copied cookies are not Google auth proof.
 
+#### Attach to a hosted browser
+
+`--host` with `--cdp-port` discovers the debugger through HTTP `/json/version`.
+If your provider issues a browser-level WSS URL, pass the complete URL with
+`--ws-endpoint`, including any credential path or query string. See
+[Cloudbrowser's CDP connection reference](https://cloudbrowser.tv/docs/connections)
+for an example of this endpoint form.
+
+Remote endpoints are disabled by default. For a daemon dedicated to browsers you
+control, set `"security": { "allowNonLocalCdp": true }` in
+`opendevbrowser.jsonc` and start the daemon with that config. This setting
+applies to the entire daemon. See [isolating the daemon](#protected-fingerprint-mismatch)
+for config and cache separation. Load the endpoint into `CDP_URL` privately and
+keep it out of shared logs and shell traces.
+
+```bash
+npx opendevbrowser connect --ws-endpoint "$CDP_URL" --disable-system-cookie-bootstrap
+npx opendevbrowser targets-list --session-id "$SESSION_ID"
+npx opendevbrowser disconnect --session-id "$SESSION_ID"
+```
+
+Set `SESSION_ID` to the ID emitted by `connect`. Disabling cookie bootstrap
+keeps the remote session from importing local Chrome cookies. For a direct
+attach, `disconnect` releases the client connection and leaves the hosted
+Chrome running, subject to the host's lifecycle policy.
+
 ### CDP profile
 
 ```bash

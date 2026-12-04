@@ -305,7 +305,7 @@ sequenceDiagram
 
 - `extension`: attach to an existing tab via the Chrome extension relay.
 - `managed`: launch and manage a Chrome instance via Playwright (headed by default).
-- `cdpConnect`: attach to an existing Chrome via CDP (`/json/version`).
+- `cdpConnect`: attach to an existing Chrome via a browser-level WebSocket URL or host-and-port discovery over `/json/version`. See [hosted browser attachment](CLI.md#attach-to-a-hosted-browser) for remote endpoint policy.
 - `connect` routing: local relay WS endpoints (for example `ws://127.0.0.1:<relayPort>` or `/ops`) are normalized to `/ops` and routed via the relay (`extension` mode). Legacy `/cdp` requires `--extension-legacy`.
 - `cdp-profile start --profile <name>` starts an OpenDevBrowser-owned non-default local Chrome profile with remote debugging. `connect --profile <name>` attaches only to this registry-backed profile lane; raw endpoint attach remains `profileScope=unknown`.
 - Launch defaults to `extension` when available; managed/CDPConnect require explicit user choice.
